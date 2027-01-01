@@ -1,11 +1,55 @@
 # 📚 Digital Library & Resource Management Portal
 
-A full-stack Library Management System built using Java Spring Boot, React, TypeScript and MySQL. The application provides a centralized platform for managing library resources, members, book circulation, reservations and fines.
+A full-stack Library Management System built using **Java Spring Boot, React, TypeScript and MySQL**. The application provides a centralized platform for managing library resources, members, book circulation, reservations and fines.
+
+---
+
+## 📸 Screenshots
+
+### 🔐 Authentication
+
+| Registration | Login |
+|---|---|
+| ![Registration](screenshots/01-register-page.jpg) | ![Login](screenshots/03-login-page.jpg) |
+
+### 🎓 Student Portal
+
+| Student Dashboard | Book Catalog |
+|---|---|
+| ![Student Dashboard](screenshots/02-student-dashboard.jpg) | ![Book Catalog](screenshots/05-book-catalog.jpg) |
+
+| Search Results | My Reservations |
+|---|---|
+| ![Book Search](screenshots/06-book-search-results.jpg) | ![My Reservations](screenshots/07-my-reservations.jpg) |
+
+| Borrowing History | Profile Settings |
+|---|---|
+| ![Borrowing History](screenshots/09-borrowing-history.jpg) | ![Profile Settings](screenshots/10-profile-settings.jpg) |
+
+### 🛠️ Administration
+
+| Admin Dashboard | Book Management |
+|---|---|
+| ![Admin Dashboard](screenshots/12-admin-dashboard.jpg) | ![Book Management](screenshots/13-book-management.jpg) |
+
+| Member Management | Issue and Returns |
+|---|---|
+| ![Member Management](screenshots/14-member-management.jpg) | ![Issue and Returns](screenshots/15-issue-and-returns.jpg) |
+
+| Reservations Queue | Fines and Payments |
+|---|---|
+| ![Reservations Queue](screenshots/16-reservations-queue.jpg) | ![Fines and Payments](screenshots/17-fines-and-payments.jpg) |
+
+| Reports and Analytics | Library Settings |
+|---|---|
+| ![Reports](screenshots/18-reports-and-analytics.jpg) | ![Library Settings](screenshots/19-library-settings.jpg) |
+
+---
 
 ## 🚀 Technology Stack
 
 ### Backend
-- Java
+- Java 21
 - Spring Boot
 - Spring MVC
 - Spring Data JPA
@@ -28,6 +72,15 @@ A full-stack Library Management System built using Java Spring Boot, React, Type
 - MySQL 8.0
 - Relational Database Design
 - Hibernate ORM
+
+### Tools
+- IntelliJ IDEA
+- Visual Studio Code
+- Git and GitHub
+- Postman
+- Swagger UI
+
+---
 
 ## ✨ Key Features
 
@@ -75,6 +128,8 @@ A full-stack Library Management System built using Java Spring Boot, React, Type
 - Circulation analytics
 - Inventory and fine reports
 
+---
+
 ## 👥 User Roles
 
 | Role | Capabilities |
@@ -82,6 +137,8 @@ A full-stack Library Management System built using Java Spring Boot, React, Type
 | Administrator | Manage users, books, inventory, settings and reports |
 | Librarian | Manage circulation, members, reservations and payments |
 | Member / Student | Browse books, view borrowed books and manage reservations |
+
+---
 
 ## 🏗️ Project Structure
 
@@ -111,15 +168,25 @@ Library-Management-System/
 │   ├── schema.sql
 │   └── data.sql
 │
+├── screenshots/
+│   ├── 01-register-page.jpg
+│   ├── 02-student-dashboard.jpg
+│   ├── 03-login-page.jpg
+│   └── ...
+│
 ├── docker-compose.yml
 ├── Dockerfile
 ├── render.yaml
 └── README.md
 ```
 
+---
+
 ## ⚙️ Installation & Setup
 
 ### Prerequisites
+
+Make sure the following tools are installed:
 
 - Java 21 or compatible supported version
 - Maven
@@ -131,6 +198,7 @@ Library-Management-System/
 
 ```bash
 git clone https://github.com/JAIPRATHAP-V/Library-Management-System.git
+
 cd Library-Management-System
 ```
 
@@ -142,7 +210,7 @@ Create a MySQL database:
 CREATE DATABASE smart_lms_db;
 ```
 
-Configure the backend environment variables:
+Configure the following backend environment variables:
 
 ```text
 SPRING_DATASOURCE_USERNAME=root
@@ -150,7 +218,9 @@ SPRING_DATASOURCE_PASSWORD=your_mysql_password
 APP_JWT_SECRET=your_secure_random_secret
 ```
 
-Use your own secure credentials. Never commit passwords or private secrets to GitHub.
+Use your own database credentials and a securely generated JWT secret.
+
+**Never commit passwords or private secrets to GitHub.**
 
 ### 3. Run the Backend
 
@@ -174,7 +244,7 @@ http://localhost:8080
 
 ### 4. Run the Frontend
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -198,19 +268,25 @@ Frontend URL:
 http://localhost:5173
 ```
 
+---
+
 ## 📖 API Documentation
 
 The backend provides API documentation through Swagger UI.
+
+**Swagger UI:**
 
 ```text
 http://localhost:8080/swagger-ui.html
 ```
 
-OpenAPI specification:
+**OpenAPI Specification:**
 
 ```text
 http://localhost:8080/v3/api-docs
 ```
+
+---
 
 ## 🧪 Testing
 
@@ -226,18 +302,25 @@ Run backend tests using:
 mvn test
 ```
 
+---
+
 ## 🔐 Security Notes
 
 - Database credentials are configured through environment variables.
 - JWT signing secrets should be generated securely.
+- Passwords should be securely hashed before storage.
 - Demo accounts, if enabled through the development data initializer, should never be treated as production credentials.
 - Configure production CORS origins and secure database credentials before deployment.
+
+---
 
 ## 👨‍💻 Author
 
 **Jai Prathap**
 
 GitHub: https://github.com/JAIPRATHAP-V
+
+Project Repository: https://github.com/JAIPRATHAP-V/Library-Management-System
 
 ---
 
