@@ -1,72 +1,244 @@
-# Digital Library & Resource Management Portal
+# 📚 Digital Library & Resource Management Portal
 
-> **Enterprise Cloud Modernization**: Re-architected and rewritten from a legacy Java EE / Servlet & JSP monolith into a cloud-ready **Spring Boot 3.3 (Java 21)** REST API backend and a high-performance **React 18 + TypeScript + Vite** Single Page Application with **MySQL 8.0**.
+A full-stack Library Management System built using Java Spring Boot, React, TypeScript and MySQL. The application provides a centralized platform for managing library resources, members, book circulation, reservations and fines.
+
+## 🚀 Technology Stack
+
+### Backend
+- Java
+- Spring Boot
+- Spring MVC
+- Spring Data JPA
+- Hibernate
+- Spring Security
+- JWT Authentication
+- Maven
+
+### Frontend
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- Axios
+- React Router
+- Recharts
+- Lucide Icons
+
+### Database
+- MySQL 8.0
+- Relational Database Design
+- Hibernate ORM
+
+## ✨ Key Features
+
+### 1. Authentication & Authorization
+- User registration and login
+- JWT-based authentication
+- Role-based access control
+- Protected application routes
+- Password encryption
+
+### 2. Book Management
+- Add, update and delete books
+- Manage authors and publishers
+- Organize books by categories
+- Search and browse the library catalog
+- Manage individual book copies and inventory
+
+### 3. Member Management
+- Register and manage library members
+- View member profiles
+- Track borrowing history
+- Manage member status
+
+### 4. Book Circulation
+- Issue books to members
+- Process book returns
+- Calculate due dates
+- Renew borrowed books
+- Track borrowing records
+
+### 5. Reservation Management
+- Reserve available books
+- Manage reservation requests
+- Track reservation status
+
+### 6. Fine Management
+- Calculate overdue fines
+- Manage fine payments
+- Process fine waivers
+- Generate payment receipts
+
+### 7. Dashboard & Reports
+- Role-based dashboards
+- Library activity statistics
+- Circulation analytics
+- Inventory and fine reports
+
+## 👥 User Roles
+
+| Role | Capabilities |
+|---|---|
+| Administrator | Manage users, books, inventory, settings and reports |
+| Librarian | Manage circulation, members, reservations and payments |
+| Member / Student | Browse books, view borrowed books and manage reservations |
+
+## 🏗️ Project Structure
+
+```text
+Library-Management-System/
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   └── types/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── database/
+│   ├── schema.sql
+│   └── data.sql
+│
+├── docker-compose.yml
+├── Dockerfile
+├── render.yaml
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+- Java 21 or compatible supported version
+- Maven
+- Node.js and npm
+- MySQL 8.0
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/JAIPRATHAP-V/Library-Management-System.git
+cd Library-Management-System
+```
+
+### 2. Configure MySQL
+
+Create a MySQL database:
+
+```sql
+CREATE DATABASE smart_lms_db;
+```
+
+Configure the backend environment variables:
+
+```text
+SPRING_DATASOURCE_USERNAME=root
+SPRING_DATASOURCE_PASSWORD=your_mysql_password
+APP_JWT_SECRET=your_secure_random_secret
+```
+
+Use your own secure credentials. Never commit passwords or private secrets to GitHub.
+
+### 3. Run the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Run the Spring Boot application:
+
+```bash
+mvn spring-boot:run
+```
+
+Backend URL:
+
+```text
+http://localhost:8080
+```
+
+### 4. Run the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+## 📖 API Documentation
+
+The backend provides API documentation through Swagger UI.
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+OpenAPI specification:
+
+```text
+http://localhost:8080/v3/api-docs
+```
+
+## 🧪 Testing
+
+Backend tests are available under:
+
+```text
+backend/src/test/
+```
+
+Run backend tests using:
+
+```bash
+mvn test
+```
+
+## 🔐 Security Notes
+
+- Database credentials are configured through environment variables.
+- JWT signing secrets should be generated securely.
+- Demo accounts, if enabled through the development data initializer, should never be treated as production credentials.
+- Configure production CORS origins and secure database credentials before deployment.
+
+## 👨‍💻 Author
+
+**Jai Prathap**
+
+GitHub: https://github.com/JAIPRATHAP-V
 
 ---
 
-## 🏛️ Modern Architecture Highlights
-
-- **Backend**: **Java 21 (LTS)**, **Spring Boot 3.3.4**, Spring MVC, Spring Data JPA, Hibernate 6, Spring Security 6, JJWT 0.12.5, HikariCP Connection Pooling, SpringDoc OpenAPI 2.6.0
-- **Frontend**: **React 18.3**, **TypeScript 5.6**, **Vite 5.4**, Tailwind CSS 3.4, Lucide Icons, Recharts Analytics, React Router DOM v6, Axios with JWT interceptors
-- **Database**: **MySQL 8.0** with 20 normalized (3NF) relational tables, foreign key constraints, composite indexing, and transactional integrity (`smart_lms_db`)
-- **Modernization Case Study**: Full architecture breakdown, performance benchmarks, and interview talking points in [`MIGRATION_CASE_STUDY.md`](./MIGRATION_CASE_STUDY.md)
-
----
-
-## ⚡ Key Migration & Architectural Milestones
-
-1. **88.6% API Latency Reduction**: Decomposed legacy raw JDBC scriptlets into clean Spring Data JPA repositories with HikariCP, dropping average query times from **840ms to 95ms**.
-2. **Stateless Security (82% RAM Drop)**: Replaced stateful Tomcat `HttpSession` memory bloat with cryptographically signed, stateless **JWT Bearer Tokens (JJWT 0.12.5)** and `@PreAuthorize` method-level Role-Based Access Control (RBAC).
-3. **Decoupled 3NF Database Normalization**: Separated master titles (`books`) from physical barcode copies (`book_copies`), completely eliminating circulation deadlocks with `@Transactional` boundaries.
-4. **Automated Fine Ceiling Enforcement (`MAX_FINE_AMOUNT`)**: Replaced runaway compound debt with an algorithmic circuit breaker ($\min(\text{Days} \times \text{Rate},\ \text{MaxCap})$) and self-service online UPI settlement with verified printable fiscal slips (`PAY-YYYYMMDD-XXXXX`).
-5. **Interactive Client SPA**: Replaced clunky synchronous JSP page reloads with an instant, client-rendered React 18 Single Page Application with live in-page operational card inspectors.
-
----
-
-## 👥 Demo User Accounts & Access
-
-| Role | Username | Password | Accessible Portals & Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Chief Administrator** | `admin` | `Admin@123` | Full control, analytics dashboards, CSV reports, policy settings, fine waivers |
-| **Librarian** | `librarian` | `Librarian@123` | Daily circulation desk, check-in/out, inventory, reservations, payment requests |
-| **Student 1** | `student1` | `Student@123` | Catalog browsing, active loans, reservation holds, self-service UPI fee payment |
-| **Student 2** | `student2` | `Student@123` | Catalog browsing, active loans, reservation holds, self-service UPI fee payment |
-
----
-
-## 🚀 Live Running Services
-
-- **Frontend Application**: `http://localhost:5173`
-- **Legacy Migration Case Study**: `http://localhost:5173/migration-story`
-- **Backend REST API**: `http://localhost:8080/api`
-- **Interactive Swagger / OpenAPI Docs**: `http://localhost:8080/swagger-ui.html`
-- **OpenAPI 3.0 JSON Spec**: `http://localhost:8080/v3/api-docs`
-
----
-
-## 📦 Core Enterprise Modules
-
-1. **Authentication & Stateless RBAC**:
-   - Cryptographically signed JWT tokens (Access + Refresh Token lifecycle)
-   - BCrypt salted password hashing
-   - Protected route guards and `@PreAuthorize("hasRole(...)")` controllers
-
-2. **Decoupled Resource Catalog & Physical Inventory**:
-   - Master bibliographic metadata decoupled from individual physical copies
-   - Barcode accession tracking, shelf stack coordinates, and physical conditions (`GOOD`, `FAIR`, `DAMAGED`, `LOST`)
-
-3. **Atomic Circulation Engine**:
-   - Zero-conflict book issue workflows with borrowing quota verification
-   - Automatic due date computation governed by dynamic institutional policies
-   - 1-step return desk with condition assessment and automated overdue fee calculation
-
-4. **Automated Fine Management & Online Settlement**:
-   - Automated fine capping at `MAX_FINE_AMOUNT` (₹500.00 default)
-   - Staff **"Send Payment Request"** action dispatching in-app notices to students
-   - Student self-service **Online UPI QR Code & Card settlement**
-   - Real-time staff notifications on fee clearance
-   - Official printable fiscal receipts (`PAY-YYYYMMDD-XXXXX`)
-
-5. **Live Intelligence Analytics & Reporting**:
-   - Recharts visual streams for monthly circulation trends and category distributions
-   - One-click RFC 4180 CSV export for Inventory, Circulation, Overdue, and Fines
+*Developed as a full-stack software engineering project to demonstrate Java backend development, frontend engineering, database management, authentication and REST API integration.*
